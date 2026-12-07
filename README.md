@@ -60,5 +60,14 @@ pip install -r requirements.txt
 - **Thư mục dùng chung `src/common`**: cung cấp hàm đọc file `.wav`, phân đoạn tiếng nói và khoảng lặng, trích xuất FFT/MFCC và xuất ma trận nhầm lẫn cùng biểu đồ 2D.
 - **Bài 1** trong `src/bt1`: đang chờ triển khai.
 - **Bài 2** trong `src/bt2`: đang chờ triển khai.
-- **Bài 3** trong `src/bt3`: đang chờ triển khai.
+- **Bài 3** trong `src/bt3`:
+  - Huấn luyện, chạy 4-fold Cross-Validation qua 27 cấu hình và re-train mô hình tối ưu:
+    ```bash
+    python src/bt3/bt3_train_cv.py
+    ```
+  - Đánh giá trên 70 file kiểm thử, xuất ma trận nhầm lẫn và trực quan hóa chuỗi trạng thái Viterbi trên 5 mẫu ngẫu nhiên:
+    ```bash
+    python src/bt3/bt3_eval_viterbi.py
+    ```
+  - Kết quả đạt được với cấu hình tối ưu `N_MFCC = 26, nStates = 4, nMixes = 1`: độ chính xác 4-fold Cross-Validation đạt `91.43%`, sau khi re-train trên đủ 28 người huấn luyện đạt `97.14%` trên tập kiểm thử `NguyenAmKiemThu-16k` với 68 trên 70 mẫu đúng. Toàn bộ bảng số liệu và hình ảnh được lưu tại `outputs/bt3/`.
 - **Bài 4** trong `src/bt4`: đang chờ triển khai.
